@@ -12,10 +12,10 @@
   :root {
     color-scheme: light dark;
     --bg: #f4f5f8; --surface: #ffffff; --surface-2: #eef0f4; --text: #151821; --muted: #626b7c; --faint: #98a1b0;
-    --line: #e3e6ec; --accent: #3461e6; --accent-soft: rgba(52, 97, 230, .10);
-    --ok: #15924a; --ok-soft: rgba(21, 146, 74, .12); --bad: #d42f2f; --bad-soft: rgba(212, 47, 47, .10);
-    --warn: #c47508; --warn-soft: rgba(215, 130, 10, .13); --info: #2563eb; --info-soft: rgba(37, 99, 235, .12);
-    --teal: #0c8f84; --teal-soft: rgba(12, 143, 132, .14);
+    --line: #e3e6ec; --accent: #2f58d6; --accent-soft: rgba(47, 88, 214, .10);
+    --ok: #0b6e37; --ok-soft: rgba(11, 110, 55, .10); --bad: #c02626; --bad-soft: rgba(192, 38, 38, .08);
+    --warn: #8a5200; --warn-soft: rgba(138, 82, 0, .10); --info: #0b6386; --info-soft: rgba(11, 99, 134, .10);
+    --teal: #086a62; --teal-soft: rgba(8, 106, 98, .10); --on-fill: #ffffff;
     --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .07);
     --shadow-lg: 0 14px 30px -8px rgba(16, 24, 40, .22), 0 4px 10px -4px rgba(16, 24, 40, .10);
     --radius: 14px; --radius-sm: 10px; --top: 56px; --tabbar: 58px;
@@ -23,59 +23,68 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #0e1015; --surface: #171a21; --surface-2: #20242d; --text: #e8ebf1; --muted: #9ba3b3; --faint: #6c7483;
-      --line: #2a2f3a; --accent: #87a4ff; --accent-soft: rgba(135, 164, 255, .14);
+      --line: #2a2f3a; --accent: #87a4ff; --accent-soft: rgba(135, 164, 255, .14); --on-fill: #0e1015;
       --ok: #3fd08a; --ok-soft: rgba(63, 208, 138, .14); --bad: #ff7a7a; --bad-soft: rgba(255, 122, 122, .14);
-      --warn: #f5b93e; --warn-soft: rgba(245, 185, 62, .14); --info: #6aa8ff; --info-soft: rgba(106, 168, 255, .16);
+      --warn: #f5b93e; --warn-soft: rgba(245, 185, 62, .14); --info: #4cc2f0; --info-soft: rgba(76, 194, 240, .16);
       --teal: #36d3c1; --teal-soft: rgba(54, 211, 193, .15);
       --shadow: 0 1px 2px rgba(0, 0, 0, .45); --shadow-lg: 0 16px 34px -10px rgba(0, 0, 0, .7), 0 4px 10px -4px rgba(0, 0, 0, .5);
     }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  html { scroll-padding-top: calc(var(--top) + env(safe-area-inset-top) + 8px); }
+  body { margin: 0; background: var(--bg); color: var(--text); font: .9375rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   button, input, select { font: inherit; color: inherit; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .skip { position: absolute; left: 8px; top: -48px; z-index: 50; padding: 8px 14px; border-radius: 999px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); text-decoration: none; font-weight: 600; }
+  .skip:focus { top: 8px; }
+  time, .rtime, .tag { font-variant-numeric: tabular-nums; }
+  .back { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; font-size: .875rem; text-decoration: none; min-height: 40px; }
+  @media (hover: hover) { .back:hover { text-decoration: underline; } }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
   .muted { color: var(--muted); }
   .topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid var(--line); }
   .topbar .wrap { display: flex; align-items: center; gap: 12px; height: var(--top); }
-  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; text-decoration: none; flex: none; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 1.0625rem; letter-spacing: -.01em; text-decoration: none; flex: none; }
   .brand svg { color: var(--accent); flex: none; }
   .nav { display: flex; gap: 2px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
-  .nav a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; transition: background .15s, color .15s; }
-  .nav a:hover { color: var(--text); background: var(--surface-2); }
+  .nav a { text-decoration: none; color: var(--muted); font-size: .875rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; transition: background .15s, color .15s; }
+  @media (hover: hover) { .nav a:hover { color: var(--text); background: var(--surface-2); } }
   .nav a[aria-current="page"] { color: var(--text); background: var(--surface); box-shadow: var(--shadow); font-weight: 600; }
-  @media (max-width: 480px) { .brand span { display: none; } .nav a { padding: 6px 10px; font-size: 13.5px; } }
-  .logout { flex: none; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 13.5px; padding: 5px 12px; min-height: 34px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
-  .logout:hover { color: var(--text); background: var(--surface-2); }
+  @media (max-width: 480px) { .brand span { display: none; } .nav a { padding: 6px 10px; font-size: .8438rem; } }
+  .logout { flex: none; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .8438rem; padding: 5px 12px; min-height: 34px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  @media (hover: hover) { .logout:hover { color: var(--text); background: var(--surface-2); } }
   .logout:disabled { opacity: .55; cursor: default; }
-  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; line-height: 1.2; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; font-size: .7813rem; font-weight: 600; line-height: 1.2; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
   .st-error { color: var(--bad); background: var(--bad-soft); }
   .st-found { color: var(--ok); background: var(--ok-soft); }
   .st-have, .st-downloading { color: var(--ok); background: var(--ok-soft); }
   .st-rejected, .st-none, .st-unchecked { color: var(--muted); background: var(--surface-2); }
   /* Постер проявляється, коли завантажився (без «миготіння» заглушки); уже бачені за сесію — одразу. */
-  .pimg { opacity: 0; transition: opacity .18s ease; }
+  .pimg { opacity: 0; transition: opacity .18s ease; outline: 1px solid rgba(0, 0, 0, .1); outline-offset: -1px; }
+  @media (prefers-color-scheme: dark) { .pimg { outline-color: rgba(255, 255, 255, .12); } }
   .pimg.ok { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .pimg { transition: none; } }
   .ph { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, .92); font-weight: 700; letter-spacing: .02em; text-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
   .bar { height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
   .bar > i { display: block; height: 100%; background: var(--info); border-radius: inherit; transition: width .4s; }
   .empty { text-align: center; padding: 56px 16px; color: var(--muted); }
-  .empty b { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
+  .empty b { display: block; color: var(--text); font-size: 1.0625rem; margin-bottom: 4px; }
   .topbar { padding-top: env(safe-area-inset-top); }
   .tabbar { display: none; }
-  @media (max-width: 700px) {
+  @media (max-width: 1024px) {
     .topbar .nav { display: none; }
     .topbar .logout { margin-left: auto; }
     .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 6px max(8px, env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-right)); background: var(--bg); background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px); border-top: 1px solid var(--line); }
-    .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 46px; justify-content: center; text-decoration: none; color: var(--faint); font-size: 11px; font-weight: 600; -webkit-tap-highlight-color: transparent; }
+    .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 46px; justify-content: center; text-decoration: none; color: var(--muted); font-size: .6875rem; font-weight: 600; -webkit-tap-highlight-color: transparent; }
     .tabbar a[aria-current="page"] { color: var(--accent); }
     body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
+    html { scroll-padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 8px); }
   }
-  #ptr { position: fixed; left: 50%; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 37; width: 36px; height: 36px; margin: 8px 0 0 -18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--accent); box-shadow: var(--shadow); font-size: 18px; font-weight: 700; opacity: 0; transform: translateY(-56px); pointer-events: none; transition: transform .2s, opacity .2s; }
+  #ptr { position: fixed; left: 50%; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 37; width: 36px; height: 36px; margin: 8px 0 0 -18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--accent); box-shadow: var(--shadow); font-size: 1.125rem; font-weight: 700; opacity: 0; transform: translateY(-56px); pointer-events: none; transition: transform .2s, opacity .2s; }
   #ptr.pulling { transition: none; }
   #ptr .arrow { transition: transform .15s; }
   #ptr.ready .arrow { transform: rotate(180deg); }
@@ -83,18 +92,22 @@
   #ptr.busy::after { content: ""; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: ptr-spin .7s linear infinite; }
   @keyframes ptr-spin { to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { #ptr, #ptr .arrow { transition: none; } #ptr.busy::after { animation-duration: 2s; } }
-  #offline { position: fixed; left: 0; right: 0; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 36; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); background: var(--surface); background: linear-gradient(var(--bad-soft), var(--bad-soft)), var(--surface); color: var(--text); border-bottom: 1px solid var(--bad); box-shadow: var(--shadow); font-size: 14px; line-height: 1.4; }
+  #offline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); background: var(--surface); background: linear-gradient(var(--bad-soft), var(--bad-soft)), var(--surface); color: var(--text); border-bottom: 1px solid var(--bad); box-shadow: var(--shadow); font-size: .875rem; line-height: 1.4; }
   #offline .msg { flex: 1 1 220px; }
-  #offline button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--bad); background: var(--surface); color: var(--bad); font-weight: 600; cursor: pointer; }
+  #offline button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+  .retry { margin-left: 8px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: .8438rem; font-weight: 600; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
 
-  .langsw { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: 12.5px; font-weight: 600; color: var(--faint, #98a1b0); }
+  .langsw { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: .7813rem; font-weight: 600; color: var(--faint, #98a1b0); }
   .langsw a { text-decoration: none; color: var(--muted, #626b7c); padding: 4px 6px; min-height: 30px; display: inline-flex; align-items: center; border-radius: 6px; }
-  .langsw a:hover { color: var(--text, inherit); }
+  @media (hover: hover) { .langsw a:hover { color: var(--text, inherit); } }
   .langsw a[aria-current="true"] { color: var(--text, inherit); text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 700px) { .topbar .langsw { margin-left: auto; } .topbar .langsw + .logout { margin-left: 0; } }
+  @media (max-width: 1024px) { .topbar .langsw { margin-left: auto; } .topbar .langsw + .logout { margin-left: 0; } }
 
 
-  @supports (-webkit-touch-callout: none) { input, select, textarea { font-size: 16px !important; } }
+  @supports (-webkit-touch-callout: none) { input, select, textarea { font-size: 1rem !important; } }
 
   :root { --code-bg: #1b2130; --code-ink: #e6ebf1; --code-dim: #8d9bb0; --code-var: #ffc46b; --jump: 56px; }
   @media (prefers-color-scheme: dark) { :root { --code-bg: #0a0c11; --code-ink: #dfe5ee; } }
@@ -103,11 +116,11 @@
   .gpage { padding-block: 20px 56px; }
   .gpage a { color: var(--accent); text-underline-offset: 2px; }
   .ghead { display: grid; gap: 8px; margin-bottom: 24px; max-width: 76ch; }
-  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-  .ghead h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+  .eyebrow { font-size: .7813rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .ghead h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
   .lede { margin: 0; color: var(--muted); }
   .pswitch { display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--radius-sm); background: var(--surface-2); margin-bottom: 20px; flex-wrap: wrap; }
-  .pswitch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 8px; cursor: pointer; min-height: 36px; }
+  .pswitch button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .875rem; padding: 6px 12px; border-radius: 8px; cursor: pointer; min-height: 36px; }
   .pswitch button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
   body[data-platform="synology"] [data-platform]:not([data-platform~="synology"]),
   body[data-platform="linux"] [data-platform]:not([data-platform~="linux"]),
@@ -116,25 +129,25 @@
   .layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
   .side { position: sticky; top: calc(var(--top) + env(safe-area-inset-top) + 16px); max-height: calc(100vh - var(--top) - env(safe-area-inset-top) - 32px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px 4px 8px 2px; }
   nav.steps { display: grid; gap: 2px; }
-  nav.steps .grp { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); padding: 16px 10px 6px; }
+  nav.steps .grp { font-size: .7188rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 16px 10px 6px; }
   nav.steps .grp:first-child { padding-top: 0; }
-  nav.steps a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 5px 10px; border-radius: var(--radius-sm); color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.3; }
-  nav.steps a:hover { background: var(--surface-2); color: var(--text); }
+  nav.steps a { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 5px 10px; border-radius: var(--radius-sm); color: var(--muted); text-decoration: none; font-size: .875rem; line-height: 1.3; }
+  @media (hover: hover) { nav.steps a:hover { background: var(--surface-2); color: var(--text); } }
   nav.steps a[aria-current="step"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); font-weight: 600; }
-  .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; border: 1.5px solid var(--line); color: var(--muted); background: var(--surface); }
+  .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: .7188rem; font-weight: 700; font-variant-numeric: tabular-nums; border: 1.5px solid var(--line); color: var(--muted); background: var(--surface); }
   .n.ref span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
   a[aria-current="step"] .n { border-color: var(--accent); color: var(--accent); }
-  a.done .n { background: var(--ok); border-color: var(--ok); color: #fff; }
+  a.done .n { background: var(--ok); border-color: var(--ok); color: var(--on-fill); }
   a.done .n span { display: none; }
-  a.done .n::after { content: "✓"; font-size: 12px; }
+  a.done .n::after { content: "✓"; font-size: .75rem; }
 
   .jump { display: none; }
   .gmain { min-width: 0; display: grid; gap: 48px; }
   .gmain > *, section > * { min-width: 0; }
   section { display: grid; gap: 12px; scroll-margin-top: calc(var(--top) + env(safe-area-inset-top) + 16px); }
-  h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(21px, 3vw, 25px); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
-  h2 .k { flex: none; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 10px; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 16px; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; }
-  h3 { margin: 14px 0 0; font-size: 17px; line-height: 1.3; scroll-margin-top: calc(var(--top) + env(safe-area-inset-top) + 16px); }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(1.3125rem, 3vw, 1.5625rem); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+  h2 .k { flex: none; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 10px; display: inline-grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 1rem; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  h3 { margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.3; scroll-margin-top: calc(var(--top) + env(safe-area-inset-top) + 16px); }
   .stephead { display: grid; gap: 6px; }
   .lead { color: var(--muted); }
   p, li { max-width: 74ch; overflow-wrap: break-word; }
@@ -147,46 +160,46 @@
   .share-ico { display: inline-block; vertical-align: -3px; color: var(--accent); }
 
   .pre { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: var(--radius-sm); border: 1px solid var(--line); }
-  .pre pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; -webkit-overflow-scrolling: touch; }
+  .pre pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: .8125rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; -webkit-overflow-scrolling: touch; }
   .pre .copy + pre { padding-top: 42px; }
   .pre .c { color: var(--code-dim); }
-  .copy { position: absolute; top: 8px; right: 8px; z-index: 1; font-size: 12px; font-weight: 600; min-height: 28px; background: rgba(255, 255, 255, .1); color: var(--code-ink); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-  .copy:hover { background: rgba(255, 255, 255, .18); }
+  .copy { position: absolute; top: 8px; right: 8px; z-index: 1; font-size: .75rem; font-weight: 600; min-height: 28px; background: rgba(255, 255, 255, .1); color: var(--code-ink); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  @media (hover: hover) { .copy:hover { background: rgba(255, 255, 255, .18); } }
 
   .note { border-left: 3px solid var(--accent); background: var(--surface); box-shadow: var(--shadow); padding: 12px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; max-width: 78ch; }
   .note.warn { border-left-color: var(--warn); background: var(--warn-soft); box-shadow: none; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .card > *, .check > *, .vars > * { min-width: 0; }
-  .card .big { font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .card .big { font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
   .variants { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
   .variant { align-content: start; }
-  .variant .tag { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .variant .tag { font-size: .7188rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
   .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: .875rem; }
   th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
   tbody tr:last-child td { border-bottom: 0; }
-  th { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
-  .tag-ok, .tag-no { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-right: 4px; }
+  th { font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+  .tag-ok, .tag-no { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-right: 4px; }
   .tag-ok { background: var(--ok-soft); color: var(--ok); }
   .tag-no { background: var(--bad-soft); color: var(--bad); }
 
   .vars { display: grid; gap: 12px; }
   .vars .h { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
-  .vars .h b { font-size: 16px; }
-  .vars .h span { color: var(--muted); font-size: 13.5px; }
+  .vars .h b { font-size: 1rem; }
+  .vars .h span { color: var(--muted); font-size: .8438rem; }
   .vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); gap: 10px 14px; }
-  .vgrid label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
-  .vgrid input { width: 100%; min-width: 0; min-height: 40px; font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
+  .vgrid label { display: grid; gap: 4px; font-size: .8125rem; color: var(--muted); min-width: 0; }
+  .vgrid input { width: 100%; min-width: 0; min-height: 40px; font: .875rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); }
   .v { color: var(--accent); font-weight: 600; }
   .v.unset { background: var(--warn-soft); color: var(--warn); border-radius: 3px; padding: 0 .2em; }
   .pre .v { color: var(--code-var); font-weight: 400; }
   .pre .v.unset { background: #4a2a22; color: #ffb4a3; }
-  .progress { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+  .progress { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-size: .8438rem; color: var(--muted); }
   .gbar { flex: 1 1 160px; max-width: 360px; height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
   .gbar i { display: block; height: 100%; width: 0; background: var(--ok); border-radius: inherit; transition: width .25s; }
-  .reset { border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; padding: 5px 12px; min-height: 34px; border-radius: 999px; cursor: pointer; }
-  .reset:hover { color: var(--text); background: var(--surface-2); }
+  .reset { border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: .8125rem; padding: 5px 12px; min-height: 34px; border-radius: 999px; cursor: pointer; }
+  @media (hover: hover) { .reset:hover { color: var(--text); background: var(--surface-2); } }
 
   .check { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 30%, transparent); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 4px; }
   .check .t { font-weight: 700; color: var(--ok); margin-bottom: 2px; }
@@ -199,8 +212,8 @@
     .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .side { display: none; }
     .jump { display: flex; align-items: center; gap: 10px; position: sticky; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 20; min-height: var(--jump); padding: 8px 0; margin-bottom: 16px; background: var(--bg); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); }
-    .jump label { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
-    .jump select { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 15px; box-shadow: var(--shadow); }
+    .jump label { flex: none; font-size: .8125rem; font-weight: 600; color: var(--muted); }
+    .jump select { flex: 1; min-width: 0; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: .9375rem; box-shadow: var(--shadow); }
     section, h3 { scroll-margin-top: calc(var(--top) + env(safe-area-inset-top) + var(--jump) + 12px); }
     .gmain { gap: 40px; }
   }
@@ -211,7 +224,7 @@
     .tbl tbody tr:last-child { border-bottom: 0; }
     .tbl td { display: block; padding: 2px 0; border: 0; }
     .tbl td:first-child { font-weight: 600; }
-    .tbl td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: 12.5px; font-weight: 600; }
+    .tbl td[data-l]::before { content: attr(data-l) " · "; color: var(--muted); font-size: .7813rem; font-weight: 600; }
     .card { padding: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { .gbar i { transition: none; } }
@@ -231,8 +244,8 @@
 
   .sitebar { position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top); background: var(--bg); background: color-mix(in srgb, var(--bg) 84%, transparent); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid var(--line); }
   .sitebar .wrap { display: flex; justify-content: space-between; align-items: center; min-height: 56px; }
-  .sitebar .langsw { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; }
-  .sitebar .langsw:hover { color: var(--text); background: var(--surface-2); }
+  .sitebar .langsw { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 10px; border-radius: 8px; font-size: .8125rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+  @media (hover: hover) { .sitebar .langsw:hover { color: var(--text); background: var(--surface-2); } }
   @media (max-width: 480px) { .sitebar .brand span { display: inline; } }
   @media (max-width: 700px) { body { padding-bottom: env(safe-area-inset-bottom); } }
 </style>
@@ -261,7 +274,7 @@
   </nav>
   </aside>
 
-  <main class="gmain">
+  <main class="gmain" id="main">
     <div class="card vars" id="vars">
       <div class="h"><b>Твої дані</b><span>Заповни один раз: значення підставляться в команди й адреси нижче і збережуться в цьому браузері. Паролі тут не потрібні.</span></div>
       <div class="vgrid">
@@ -735,7 +748,7 @@ docker compose ps</pre></div>
         <li>Якщо у watchlist є щось, чого немає в Plex, а на трекері є роздача, прийде повідомлення з розміром роздачі, вільним місцем і кнопками «Завантажити» та «Ігнорувати роздачу». Перша перевірка може принести кілька таких одразу. «Ігнорувати» ховає роздачу назавжди; ті самі серії з іншої роздачі пропонуються знову, лише якщо вона кращої якості.</li>
         <li>Після «Завантажити» те саме повідомлення раз на хвилину оновлюється статусом завдання в торент-клієнті. Якщо місця не вистачає, буде ⚠️ «не вистачає місця», і завдання не додасться, поки не звільниш місце. Якщо нові серії влазять, а вся роздача — ні, буде «⚠️ уся роздача не влізе, якщо попередніх серій немає в папці»: «Завантажити» працює, клієнт докачує лише файли, яких немає в папці. Якщо завдання прибрали з клієнта до завершення, буде «⚠️ Завдання видалено з …».</li>
         <li><b>Лише серії, яких у вас немає.</b> «Завантажити» для серіалу пропускає серії, що вже є в Plex, видалені як переглянуті чи качаються з іншої роздачі того самого серіалу: якщо у вас серії 1–6, а роздача має 1–8, качаються лише 7 і 8 (разом з їхніми окремими доріжками й субтитрами), а історія тайтлу це пише. Якщо запустити дві роздачі одночасно, друга чекає першу й бере лише те, чого перша не покриває; якщо нічого не лишилось, вона не додається («Усі серії цієї роздачі вже є в бібліотеці, видалені як переглянуті чи качаються з іншої роздачі»). Зависле завантаження чи з помилкою клієнта не рахується — інша роздача замінює його повністю. Якщо файлів серії не знайти в торенті за номером чи клієнт не вміє вибирати файли, качається вся роздача, як і раніше.</li>
-        <li>Для серіалу є ще кнопка «⭐ Стежити»: вона позначає роздачу улюбленою і одразу її завантажує, а нові серії саме цієї роздачі Vartovyi далі додає сам і пише «⭐ Автоматично додано: …». Зняти позначку — кнопкою «⭐ Не стежити» на сторінці тайтлу, а позначити будь-яку непроігноровану роздачу серіалу — кнопкою «⭐ Стежити й качати автоматично». Якщо додати автоматично не вийшло (не вистачає місця, помилка клієнта, серії не розпізнано), прийде звичайне повідомлення з кнопками і рядком ⭐ з причиною; інші роздачі того самого серіалу автоматично не качаються. Улюблена роздача має пріоритет для своїх серій: якщо вона проходить правила якості, «стежити від сезону N» і не проігнорована, вона забирає їх у інших роздач незалежно від пріоритету трекерів і якості, а ті показують «покриває улюблена роздача: …». Так само, коли серія знову зникла (її завантаження прибрали з клієнта чи файлів немає в Plex): улюблена роздача завантажить її під час наступної перевірки, а повідомлення про іншу роздачу з тими самими серіями, що ще чекає рішення, втрачає кнопки («⭐ Покриває улюблена роздача: …»; повідомлення, що пропонує й інші серії, лишає лише їх, а якщо завантаження улюбленої згодом втратиться, серії знову пропонуються звичайно). Якщо автоматично додати не вдалося, те повідомлення лишається, і ті самі серії вдруге не пропонуються. Завантаження, що вже триває, чи інша улюблена роздача на трекері вищого пріоритету все одно мають перевагу. Коли серій завантаженої роздачі бракує (немає в Plex, не завантажуються, не видалені переглянутими), її картка на сторінці тайтлу пише «⚠️ Оновлено на трекері: … не завантажено» (тема отримала новий торент) або «⚠️ Бракує серій цієї роздачі: …» і пропонує «⬇️ Завантажити відсутні: …» (у Telegram /watchlist — «⬇️ N (відсутні)»): клієнт із вибором файлів качає лише ці серії (якщо торент уже є в клієнті, Vartovyi вмикає ці файли в ньому), Download Station теж вибирає ці файли, коли додає оновлений торент, а для «Завантажити відсутні» (який торент у ньому — невідомо) качає всю роздачу, спершу прибравши старе завдання (файли лишаються). Якщо завантажити улюблену не вдалося, а ті самі серії пропонує інша роздача, ця пропозиція лишається, історія пише причину, і Vartovyi пробує ще раз під час наступної перевірки.</li>
+        <li>Для серіалу є ще кнопка «⭐ Стежити»: вона позначає роздачу відстежуваною і одразу її завантажує, а нові серії саме цієї роздачі Vartovyi далі додає сам і пише «⭐ Автоматично додано: …». Зняти позначку — кнопкою «⭐ Не стежити» на сторінці тайтлу, а позначити будь-яку непроігноровану роздачу серіалу — кнопкою «⭐ Стежити й качати автоматично». Якщо додати автоматично не вийшло (не вистачає місця, помилка клієнта, серії не розпізнано), прийде звичайне повідомлення з кнопками і рядком ⭐ з причиною; інші роздачі того самого серіалу автоматично не качаються. Улюблена роздача має пріоритет для своїх серій: якщо вона проходить правила якості, «стежити від сезону N» і не проігнорована, вона забирає їх у інших роздач незалежно від пріоритету трекерів і якості, а ті показують «покриває улюблена роздача: …». Так само, коли серія знову зникла (її завантаження прибрали з клієнта чи файлів немає в Plex): улюблена роздача завантажить її під час наступної перевірки, а повідомлення про іншу роздачу з тими самими серіями, що ще чекає рішення, втрачає кнопки («⭐ Покриває улюблена роздача: …»; повідомлення, що пропонує й інші серії, лишає лише їх, а якщо завантаження улюбленої згодом втратиться, серії знову пропонуються звичайно). Якщо автоматично додати не вдалося, те повідомлення лишається, і ті самі серії вдруге не пропонуються. Завантаження, що вже триває, чи інша улюблена роздача на трекері вищого пріоритету все одно мають перевагу. Коли серій завантаженої роздачі бракує (немає в Plex, не завантажуються, не видалені переглянутими), її картка на сторінці тайтлу пише «⚠️ Оновлено на трекері: … не завантажено» (тема отримала новий торент) або «⚠️ Бракує серій цієї роздачі: …» і пропонує «⬇️ Завантажити відсутні: …» (у Telegram /watchlist — «⬇️ N (відсутні)»): клієнт із вибором файлів качає лише ці серії (якщо торент уже є в клієнті, Vartovyi вмикає ці файли в ньому), Download Station теж вибирає ці файли, коли додає оновлений торент, а для «Завантажити відсутні» (який торент у ньому — невідомо) качає всю роздачу, спершу прибравши старе завдання (файли лишаються). Якщо завантажити улюблену не вдалося, а ті самі серії пропонує інша роздача, ця пропозиція лишається, історія пише причину, і Vartovyi пробує ще раз під час наступної перевірки.</li>
       </ol>
       <p><b>Toloka: рушій чи вбудований код.</b> На картці «Toloka · рушій» на сторінці «Стан» є перемикач на «вбудований код» — попередню реалізацію пошуку з тими самими результатами й обліковими даними. Якщо після оновлення Toloka поводиться дивно, перемкни і повідом про проблему.</p>
       <p>Як щодня користуватись Головною, завислими завантаженнями й видаленням переглянутого — у довідці <a href="#daily">Щоденна робота</a>.</p>
@@ -838,6 +851,7 @@ docker compose start vartovyi</pre></div>
       <div class="stephead"><h2><span class="k">11</span>Підбірки (TMDB)</h2>
       <p class="lead">Необовʼязково. Ключ TMDB вмикає вкладку «Підбірки», «План релізів» на Головній і перевірку, чи завершено серіал.</p></div>
       <p>На вкладці «Підбірки» — «Популярне зараз», «Схоже на твоє» (за watchlist і нещодавно доданим у Plex), «Нові сезони» серіалів з твоєї бібліотеки і добірки за жанром. Те, що вже є в Plex, не пропонується; тайтли з watchlist позначені «✓ у watchlist».</p>
+      <p>«На платформах» показує для кожної платформи (Netflix, Apple TV, HBO Max…) «Популярне зараз» і «Топ за весь час»: фільми й серіали, доступні там за підпискою. Каталоги різні в різних країнах, тож кнопка ⚙ біля заголовка дає вибрати країну (типово Україна) і позначити сервіси, якими користуєшся. Дані — з TMDB (JustWatch), який знає не всі сервіси: для України це Netflix, Apple TV, HBO Max, MUBI, Crunchyroll і ще кілька, але не Prime Video, Megogo чи Sweet.tv.</p>
       <p><b>Бейджі наявності на трекерах.</b> Під кожним постером — що є на увімкнених трекерах (найкращий результат серед них): «🇺🇦 1080p WEB-DL» (є з українською озвучкою в потрібній якості), «🇺🇦 лише 720p» (з озвучкою, але нижче твоїх вимог до якості), «немає з укр.» або «ще не перевірено». Бейджі заповнюються поступово й лише разом із пошуком на трекерах: після кожного пошуку (раз на <code>tolokaHours</code>, типово 12 годин) Vartovyi робить ще до 5 запитів до трекерів. Тайтл перевіряється на всіх увімкнених трекерах по черзі, тож з одним трекером це до 5 тайтлів, з двома — до 2; уже перевірений тайтл повторно — не раніше ніж за день (свіжі релізи) чи за тиждень (решта). Коли відкриваєш картку тайтлу, він перевіряється одразу (якщо настав час), а в блоці «На трекерах» видно до 5 найкращих тем з усіх трекерів з посиланнями. Якщо трекер недоступний, перевірки на ньому стають на паузу на 2 години; бейдж тоді показує результат тих трекерів, що відповіли, разом із раніше знайденими темами решти. Якщо жоден трекер не увімкнено, бейджі не оновлюються.</p>
       <h3>Отримати ключ TMDB</h3>
       <ol>
@@ -848,7 +862,7 @@ docker compose start vartovyi</pre></div>
       <h3>Додати ключ у Vartovyi</h3>
       <p>Відкрий вкладку Підбірки (<code>http://<span class="v" data-v="ip">&lt;NAS_IP&gt;</span>:<span class="v" data-v="port">8080</span>/discover</code>): без ключа там картка «Підбірки з TMDB» з полем для ключа. Встав ключ і натисни «Перевірити і зберегти» — перезапуск не потрібен. Інший спосіб: рядок <code>TMDB_TOKEN=…</code> у <code>.env</code> (або в <code>environment:</code> проєкту) і перезапуск; такий ключ має пріоритет. Картка «TMDB» на «Стан» показує «не налаштовано», «ключ ок» або помилку.</p>
       <h3>Додати у watchlist</h3>
-      <p>Відкрий тайтл і натисни «+ У watchlist»: він потрапить у watchlist Plex. Vartovyi підхопить його на наступній синхронізації з Plex (типово раз на 24 години) або одразу після «Перевірити зараз» чи «Оновити» на сторінці «Медіа».</p>
+      <p>Відкрий тайтл і натисни «+ Додати у watchlist»: він потрапить у watchlist Plex. Vartovyi підхопить його на наступній синхронізації з Plex (типово раз на 24 години) або одразу після «Перевірити зараз» на сторінці «Стан» чи «Медіа».</p>
     </section>
 
     <!-- trackers -->
@@ -883,7 +897,7 @@ docker compose start vartovyi</pre></div>
         <thead><tr><th>Подія</th><th>Коли приходить</th><th>Типово</th></tr></thead>
         <tbody>
           <tr><td>Нова роздача</td><td data-l="Коли">знайдено роздачу, кнопки «Завантажити» / «Ігнорувати»</td><td data-l="Типово">Telegram</td></tr>
-          <tr><td>⭐ Автозавантаження</td><td data-l="Коли">роздачу улюбленого серіалу додано в завантаження автоматично</td><td data-l="Типово">Telegram</td></tr>
+          <tr><td>⭐ Автозавантаження</td><td data-l="Коли">⭐ відстежувану роздачу додано в завантаження автоматично</td><td data-l="Типово">Telegram</td></tr>
           <tr><td>Завантажено</td><td data-l="Коли">торент-клієнт докачав роздачу</td><td data-l="Типово">вимкнено (у Telegram статус і так оновлюється в повідомленні роздачі)</td></tr>
           <tr><td>Не завантажилось</td><td data-l="Коли">помилка торент-клієнта або завдання видалено</td><td data-l="Типово">вимкнено (так само)</td></tr>
           <tr><td>Завантаження зависло / не завантажилось</td><td data-l="Коли">без прогресу <code>downloads.stallHours</code> годин або помилка клієнта; кнопки «Замінити» / «Чекати далі», а для ⭐ роздачі — «🔁 Замінено автоматично» (<a href="#stalled">Завислі завантаження</a>)</td><td data-l="Типово">Telegram; push — коли push налаштовано</td></tr>
@@ -981,7 +995,7 @@ docker compose start vartovyi</pre></div>
       <p>Коли сезон у Plex переглянуто повністю, Vartovyi пропонує звільнити місце — <b>нічого не видаляється без твого «так»</b>: «🗑 Silo — сезон 2 переглянуто (8 серій, ≈ 34 ГБ)» з кнопками <b>🗑 Видалити</b> / <b>Залишити</b> (у Telegram — ще підтвердження «Так, видалити назавжди»). Пропонується лише сезон, що вже вийшов повністю; весь серіал — коли він завершений (за TMDB) або прибраний з watchlist; фільми — ніколи. На сторінці тайтлу в переглянутому сезоні завжди є «🗑 Видалити сезон».</p>
       <ul>
         <li><b>Потрібно в Plex:</b> <span class="menu">Налаштування → Бібліотека → «Дозволити видалення медіа»</span> (Settings → Library → Allow media deletion) і токен власника сервера (крок 1). Інакше Vartovyi відповість, що саме ввімкнути, і нічого не змінить.</li>
-        <li>Plex видаляє файли всіх копій сезону, Vartovyi прибирає з клієнта свої завдання лише цього сезону і більше не шукає видалені серії. «Повернути» на сторінці тайтлу знімає позначку (файли не відновлюються).</li>
+        <li>Plex видаляє файли всіх копій сезону, Vartovyi прибирає з клієнта свої завдання лише цього сезону і більше не шукає видалені серії. «Шукати знову» на сторінці тайтлу знімає позначку (файли не відновлюються).</li>
         <li>За одне оновлення бібліотеки — не більше 5 нових пропозицій; після «Залишити» той самий сезон не пропонується, доки в ньому не зʼявляться нові серії. Підтвердження в Telegram діє 10 хвилин. Якщо серіал лежить у кількох бібліотеках (наприклад, «TV» і «TV 4K»), сезон вважається переглянутим, лише коли переглянуто кожну копію. Поки серії сезону ще качаються, пропозицій немає. Дрібні супровідні файли (субтитри, .nfo) і порожні папки можуть лишитися.</li>
         <li><b>Видалив у самому Plex?</b> Наступне оновлення бібліотеки помітить, що переглянуті серії зникли, і позначить їх «переглянуто й видалено» — Vartovyi більше не пропонуватиме їх завантажити («🗑 Сезон 2 видалено в Plex після перегляду…» в історії тайтлу). Непереглянуте, що зникло, шукається як і раніше; «Повернути» знімає позначку, а якщо серії знову зʼявились у Plex — вона знімається сама. Кошик Plex — ще не видалення: позначка ставиться, лише коли серії зникнуть і з кошика, а поки переглянуті серії лежать у кошику, Vartovyi їх не шукає й не пропонує. Якщо бібліотека раптово зменшилась (недоступний диск, збій Plex — понад 30% серій чи порожня секція), цього разу нічого не позначається і на «Помилки» буде попередження.</li>
         <li><b>Безпека:</b> видаляти може кожен, хто відкриває сайт. У режимах «Вхід: лише ззовні» і «вимкнено» (<code>WEB_LOGIN_MODE=off</code>) це будь-хто в домашній мережі — вибери «Вхід: завжди», якщо треба (<a href="#access">Доступ і пароль</a>).</li>
