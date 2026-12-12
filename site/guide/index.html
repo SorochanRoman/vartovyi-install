@@ -83,6 +83,9 @@
     .tabbar a[aria-current="page"] { color: var(--accent); }
     body { padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); }
     html { scroll-padding-bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + 8px); }
+    /* iOS home-screen app (black-translucent): while a page is shorter than the screen (still loading), the fixed tab bar
+       sits a status-bar height too high and drops once content fills the page. Keep the page always taller than the screen. */
+    html { min-height: calc(100% + env(safe-area-inset-top)); }
   }
   #ptr { position: fixed; left: 50%; top: calc(var(--top) + env(safe-area-inset-top)); z-index: 37; width: 36px; height: 36px; margin: 8px 0 0 -18px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); color: var(--accent); box-shadow: var(--shadow); font-size: 1.125rem; font-weight: 700; opacity: 0; transform: translateY(-56px); pointer-events: none; transition: transform .2s, opacity .2s; }
   #ptr.pulling { transition: none; }
