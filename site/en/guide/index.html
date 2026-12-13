@@ -33,6 +33,8 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   html { scroll-padding-top: calc(var(--top) + env(safe-area-inset-top) + 8px); }
+  /* Місце під смугу прокрутки завжди зарезервоване: короткі й довгі сторінки однакової ширини — меню не стрибає при переходах. */
+  html { scrollbar-gutter: stable; }
   body { margin: 0; background: var(--bg); color: var(--text); font: .9375rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   button, input, select { font: inherit; color: inherit; }
